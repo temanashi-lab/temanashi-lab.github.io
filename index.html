@@ -4,14 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>てまなしラボ</title>
-  <meta name="description" content="てまなしラボは、毎日の手間を減らす小さなブラウザ拡張機能をつくっています。">
+  <meta name="description" content="てまなしラボは、配信や毎日の作業が少しラクになる、小さな道具をつくっています。">
+  <link rel="icon" href="icon.png">
   <style>
     body { font: 16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #202124; max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
     h1 { font-size: 30px; margin: 0 0 6px; }
     .lead { color: #5f6368; margin: 0 0 36px; }
     h2 { font-size: 20px; margin: 40px 0 12px; }
     .card { border: 1px solid #dadce0; border-radius: 12px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; }
+    .card { margin-bottom: 16px; }
     .card img { width: 56px; height: 56px; flex: none; }
+    .card img.thumb { width: 160px; height: 160px; border-radius: 8px; }
+    @media (max-width: 560px) { .card.big { flex-direction: column; } .card img.thumb { width: 100%; height: auto; } }
+    .status.sale { background: #fde7e4; color: #c5221f; }
+    .logo { width: 64px; height: 64px; border-radius: 14px; vertical-align: middle; margin-right: 12px; }
     .card h3 { margin: 0 0 4px; font-size: 18px; }
     .card p { margin: 0 0 8px; }
     .status { display: inline-block; font-size: 13px; background: #e8f0fe; color: #0b57d0; border-radius: 10px; padding: 1px 10px; }
@@ -20,10 +26,19 @@
   </style>
 </head>
 <body>
-  <h1>てまなしラボ</h1>
-  <p class="lead">毎日の手間を減らす、小さなブラウザ拡張機能をつくっています。</p>
+  <h1><img class="logo" src="icon.png" alt="">てまなしラボ</h1>
+  <p class="lead">配信や毎日の作業が少しラクになる、小さな道具をつくっています。</p>
 
   <h2>つくっているもの</h2>
+  <div class="card big">
+    <a href="https://temanashi-lab.booth.pm/items/9290729"><img class="thumb" src="obs-sagyou-set/thumb.png" alt="作業配信セット"></a>
+    <div>
+      <h3>作業配信セット（OBS 用ウィジェット）</h3>
+      <p>作業配信・勉強配信の画面に置ける、ポモドーロタイマー・やることリスト・目標ゲージ・時計のセットです。OBS の中の操作パネルから動かせて、7スタイル・20テーマから見た目を選べます。</p>
+      <p><span class="status sale">BOOTH で販売中</span></p>
+      <p><a href="https://temanashi-lab.booth.pm/items/9290729">BOOTH の商品ページを見る</a></p>
+    </div>
+  </div>
   <div class="card">
     <img src="keigo-checker/icon128.png" alt="">
     <div>
