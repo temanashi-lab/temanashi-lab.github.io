@@ -44,6 +44,8 @@
     ol.steps > li { counter-increment: step; position: relative; padding: 0 0 18px 46px; margin: 0; }
     ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #202124; color: #fff; font-weight: 700; text-align: center; line-height: 32px; font-size: 15px; }
     ol.steps h3 { margin: 2px 0 4px; }
+    ol.steps h4 { font-size: 16px; margin: 2px 0 4px; }
+    figure.narrow { max-width: 340px; margin-left: auto; margin-right: auto; }
     .ok { background: #e6f4ea; border-radius: 8px; padding: 8px 12px; font-size: 15px; margin: 6px 0 0; }
     .ok b { color: #137333; }
     kbd, .ui { font: inherit; font-weight: 700; background: #f1f3f4; border: 1px solid #dadce0; border-radius: 6px; padding: 0 6px; white-space: nowrap; }
@@ -188,6 +190,42 @@
     <li><strong>自動保存</strong>：やることや目標は、OBSを閉じても残ります。</li>
     <li><strong>置き方の見本つき</strong>：配置の見本画像（3パターン）と、おすすめの大きさが入っています。</li>
   </ul>
+
+  <h3>OBSの操作パネルでポモドーロタイマーを動かす（製品版）</h3>
+  <p>無料体験版にはない、製品版（500円）だけの使い方です。製品版のZIPを展開したフォルダにある <span class="ui">timer.html</span> と <span class="ui">panel.html</span> を使います。</p>
+  <figure class="narrow">
+    <a href="obs-sagyou-set/match.png"><img src="obs-sagyou-set/match.png" width="1080" height="1350" loading="lazy" alt="製品版の見本画像。左の操作パネル（配信に映らない）で大きいボタンを押すとタイマーが動く・止まる、「✓」を押すとやることに線が引かれる、「＋」を押すと目標のゲージがのびる。右の配信画面がそれに合わせてすぐ変わる。"></a>
+    <figcaption>左の操作パネルで押すと、右の配信画面がすぐ変わります。画像を押すと大きく見られます。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>
+      <h4>timer.html を配信画面に出す</h4>
+      <p>OBSの「ソース」欄の <kbd>＋</kbd> →「ブラウザ」を選びます。「ローカルファイル」に<strong>チェック</strong>を入れ、「参照」から製品版の <span class="ui">timer.html</span> を選びます。「幅」<strong>440</strong>、「高さ」<strong>480</strong>（画面が1920×1080のときのおすすめ）にして「OK」を押します。</p>
+      <p class="ok"><b>正常なら：</b>プレビューに作業タイマーが出ます。背景は透明です。</p>
+    </li>
+    <li>
+      <h4>panel.html をChromeで開き、アドレスをコピーする</h4>
+      <p>同じフォルダの <span class="ui">panel.html</span> を、いつも使っているブラウザ（Chromeなど）で開きます。</p>
+      <p class="ok"><b>正常なら：</b>黄色い枠の中に、<span class="ui">http://absolute/</span> で始まるOBS用のアドレスが出ます。その「アドレスをコピー」を押します。</p>
+    </li>
+    <li>
+      <h4>OBSに操作パネルを入れる</h4>
+      <p>OBSの上のメニュー「ドック」→「カスタムブラウザドック」を開きます。「ドック名」に「作業配信セット」など好きな名前、「URL」にコピーしたアドレスを貼り付けて「適用」を押します。</p>
+      <p class="ok"><b>正常なら：</b>OBSの中に操作パネルが出ます。好きな場所にドラッグして置けます。</p>
+    </li>
+    <li>
+      <h4>OBSの中のパネルでタイマーを動かす</h4>
+      <p>OBSの中に出た操作パネルで、作業タイマーの <span class="ui">▶ はじめる</span> を押します。</p>
+      <p class="ok"><b>正常なら：</b>プレビューのタイマーの数字が減りはじめ、パネルのボタンが「いちじていし」に変わります。</p>
+    </li>
+  </ol>
+  <div class="note">
+    <ul>
+      <li><strong>操作は必ずOBSの中のパネルで。</strong>Chromeなど通常のブラウザで開いた <span class="ui">panel.html</span> のボタンを押しても、OBSの画面は変わりません（アドレスをコピーするためだけに開きます）。</li>
+      <li>操作パネルは配信には映りません。ただし「画面キャプチャ」でパソコンの画面全体を映していると、OBSの窓ごとパネルが映ることがあります。配信を始める前に、OBSのプレビューでパネルが映っていないか確かめてください。</li>
+      <li>パネルで押してもタイマーが変わらないときは、ドックのURLが <span class="ui">http://absolute/</span> で始まっているか確かめてください。ほかの対処は、製品版に入っている「はじめにお読みください.txt」の【うまく動かないとき】にあります。</li>
+    </ul>
+  </div>
   <p><span class="status sale">BOOTH で販売中</span></p>
   <p><a class="btn" href="https://temanashi-lab.booth.pm/items/9290729">BOOTHで無料体験版と製品版を見る</a></p>
   <p class="small">無料体験版と製品版は、同じ商品ページにあります。まず体験版を試してから選べます。</p>
