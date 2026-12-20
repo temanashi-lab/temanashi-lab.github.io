@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBSに25分の作業タイマーを入れる方法（無料体験版）｜てまなしラボ</title>
+  <meta name="description" content="OBSの「ブラウザ」ソースで、25分作業・5分休憩のタイマーを配信画面に出す手順です。無料体験版のダウンロードから、開始のしかた、うまくいかないときの対処、製品版（500円）との違いまで1ページで説明します。">
+  <link rel="canonical" href="https://temanashi-lab.github.io/obs-timer.html">
+  <link rel="icon" href="icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="てまなしラボ">
+  <meta property="og:title" content="OBSに25分の作業タイマーを入れる方法（無料体験版）">
+  <meta property="og:description" content="OBSの「ブラウザ」ソースで、25分作業・5分休憩のタイマーを配信画面に出す手順。無料体験版と製品版（500円）の違いも紹介します。">
+  <meta property="og:url" content="https://temanashi-lab.github.io/obs-timer.html">
+  <meta property="og:image" content="https://temanashi-lab.github.io/obs-comparison.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="作業配信セットの無料体験版と製品版（500円）の配信画面の比較">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    body { font: 16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #202124; max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+    a { color: #0b57d0; }
+    .back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; text-decoration: none; margin-bottom: 24px; }
+    .back img { width: 28px; height: 28px; border-radius: 7px; }
+    .back:hover span { text-decoration: underline; }
+    h1 { font-size: 28px; line-height: 1.4; margin: 0 0 10px; }
+    .lead { color: #5f6368; margin: 0 0 24px; }
+    h2 { font-size: 21px; line-height: 1.5; margin: 44px 0 12px; border-top: 1px solid #dadce0; padding-top: 28px; }
+    h3 { font-size: 17px; margin: 22px 0 4px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 1.3em; }
+    li { margin: 2px 0; }
+    .box { border: 1px solid #dadce0; border-radius: 12px; padding: 18px 20px; margin: 0 0 16px; }
+    .box.get { background: #f8fafd; }
+    .box h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 19px; }
+    .btn { display: inline-block; background: #0b57d0; color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 10px 22px; margin: 4px 0 10px; }
+    .btn:hover { background: #0842a0; }
+    .btn:focus-visible, .back:focus-visible { outline: 3px solid #a8c7fa; outline-offset: 2px; }
+    .small { font-size: 14px; color: #5f6368; }
+    .status { display: inline-block; font-size: 13px; background: #e8f0fe; color: #0b57d0; border-radius: 10px; padding: 1px 10px; }
+    .status.sale { background: #fde7e4; color: #c5221f; }
+    ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+    ol.steps > li { counter-increment: step; position: relative; padding: 0 0 18px 46px; margin: 0; }
+    ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #202124; color: #fff; font-weight: 700; text-align: center; line-height: 32px; font-size: 15px; }
+    ol.steps h3 { margin: 2px 0 4px; }
+    .ok { background: #e6f4ea; border-radius: 8px; padding: 8px 12px; font-size: 15px; margin: 6px 0 0; }
+    .ok b { color: #137333; }
+    kbd, .ui { font: inherit; font-weight: 700; background: #f1f3f4; border: 1px solid #dadce0; border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+    .note { background: #fef7e0; border-left: 4px solid #f9ab00; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 16px 0; }
+    .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+    .trouble h3 { margin-top: 18px; }
+    figure { margin: 8px 0 16px; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #dadce0; }
+    figcaption { font-size: 13px; color: #5f6368; line-height: 1.6; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; margin: 8px 0 16px; }
+    th, td { border: 1px solid #dadce0; padding: 8px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; line-height: 1.6; }
+    thead th { background: #f1f3f4; }
+    thead th.pro { background: #fde7e4; color: #a50e0e; }
+    tbody th { width: 6.5em; font-weight: 700; background: #fafafa; }
+    footer { margin-top: 56px; color: #5f6368; font-size: 14px; }
+    @media (max-width: 560px) {
+      body { padding: 16px 14px 48px; }
+      h1 { font-size: 23px; }
+      h2 { font-size: 19px; }
+      .box { padding: 16px 14px; }
+      .btn { display: block; text-align: center; }
+      ol.steps > li { padding-left: 40px; }
+      ol.steps > li::before { width: 28px; height: 28px; line-height: 28px; font-size: 14px; }
+      table { font-size: 13px; }
+      th, td { padding: 6px; }
+      tbody th { width: 4.8em; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="./"><img src="icon.png" alt=""><span>← てまなしラボのトップへ戻る</span></a>
+
+  <h1>OBSに25分の作業タイマーを入れる方法</h1>
+  <p class="lead">作業配信・勉強配信の画面に「25分作業 → 5分休憩」のタイマーを出す手順です。無料体験版のファイルを、OBSの「ブラウザ」ソースで読み込むだけ。コードを書く必要はありません。</p>
+
+  <div class="box get">
+    <h2>まずは無料体験版を手に入れる</h2>
+    <p>てまなしラボの「作業配信セット」（BOOTH）の中に、0円の<strong>「無料体験版｜25分タイマー・リスト3件・時計」</strong>があります。</p>
+    <p><a class="btn" href="https://temanashi-lab.booth.pm/items/9290729">BOOTHで無料体験版を見る</a></p>
+    <p class="small">同じ商品ページに、製品版（500円）もあります。価格は2026年12月時点です。最新の内容はBOOTHの商品ページでご確認ください。</p>
+  </div>
+
+  <h2>無料体験版でできること</h2>
+  <ul>
+    <li>作業25分・休憩5分のタイマー（自動でくり返します）</li>
+    <li>やることリスト3件まで（完了チェックつき）</li>
+    <li>現在の時刻の表示</li>
+    <li>テーマ2色（暗い色・明るい色）の切りかえ</li>
+    <li>「体験版」の表示は × で隠せます</li>
+  </ul>
+  <p>ファイルは <span class="ui">trial.html</span> の1つだけです。インターネットへの通信はしません。</p>
+
+  <h2>OBSに入れる手順</h2>
+  <ol class="steps">
+    <li>
+      <h3>BOOTHでダウンロードする</h3>
+      <p>上のボタンからBOOTHの商品ページを開き、「無料体験版｜25分タイマー・リスト3件・時計」（0円）のZIPファイルをダウンロードします。</p>
+    </li>
+    <li>
+      <h3>ZIPを解凍（展開）する</h3>
+      <p>Windowsでは、ZIPファイルを右クリック →「すべて展開」。中に <span class="ui">trial.html</span> が入っています。</p>
+      <p class="small">あとでフォルダを動かすと、OBSがファイルを見つけられなくなります。消したり動かしたりしない場所に置いてください。</p>
+    </li>
+    <li>
+      <h3>OBSに「ブラウザ」ソースを足す</h3>
+      <p>OBSの下のほうにある「ソース」欄の <kbd>＋</kbd> を押し、「ブラウザ」を選びます。名前は「作業タイマー」など、わかりやすいもので大丈夫です。</p>
+    </li>
+    <li>
+      <h3>trial.html を選び、大きさを決める</h3>
+      <p>設定の画面で「ローカルファイル」に<strong>チェック</strong>を入れ、「参照」から <span class="ui">trial.html</span> を選びます。「幅」を <strong>360</strong>、「高さ」を <strong>600</strong> にして「OK」を押します。</p>
+      <p class="ok"><b>正常なら：</b>プレビューに、暗い色のカードと「作業（待機中）」「25:00」、その下に「開始」「リセット」「テーマ」のボタンが出ます。</p>
+    </li>
+    <li>
+      <h3>「対話」からタイマーを開始する</h3>
+      <p>プレビューをそのままクリックしても、ボタンは押せません。「ソース」欄でこのソースを<strong>右クリック →「対話」</strong>を選ぶと、操作用の窓が開きます。その窓の中で「開始」を押します。</p>
+      <p class="ok"><b>正常なら：</b>「作業中」に変わり、25:00 が 24:59、24:58…と減っていきます。ボタンは「一時停止」に変わります。</p>
+      <p>25分たつと自動で「休憩中」（5:00から）に変わり、そのあとまた作業に戻ります。「一時停止」で止め、「再開」で続きから。「リセット」で作業の25:00に戻ります。</p>
+    </li>
+    <li>
+      <h3>やることを書く（使いたいときだけ）</h3>
+      <p>同じ「対話」の窓で、「開始」の下の入力欄に文字を打ち、「追加」を押します。3件まで入ります。左の四角を押すと完了になり、文字に線が引かれます。</p>
+    </li>
+  </ol>
+
+  <div class="note">
+    <p><strong>注意：体験版は内容を保存しません。</strong></p>
+    <ul>
+      <li>ページを再読み込みすると、タイマーは25:00に、やることリストは空に戻ります。OBSを開き直したときも最初からです。</li>
+      <li>体験版は操作ボタンと入力欄も配信画面に映ります。</li>
+    </ul>
+  </div>
+
+  <h2>うまくいかないとき</h2>
+  <div class="trouble">
+    <h3>プレビューのボタンを押しても反応しない</h3>
+    <p>OBSのプレビューでは、クリックはソースを選ぶ操作になります。ソースを右クリック →「対話」の窓の中で押してください。</p>
+
+    <h3>何も表示されない</h3>
+    <p>設定の画面で「ローカルファイル」にチェックが入っているか、<span class="ui">trial.html</span> を選んでいるかを確かめてください。ZIPを解凍する前のファイルや、あとで動かしたファイルは読めません。解凍したフォルダの中の <span class="ui">trial.html</span> を選び直してください。</p>
+
+    <h3>カードが切れる・小さすぎる</h3>
+    <p>いったん幅360・高さ600に戻してください。この大きさで、Windows版OBS（33.0.3）の1920×1080の画面に表示されることを確かめています。</p>
+
+    <h3>25:00 のまま減らない</h3>
+    <p>「開始」を押す前は止まっています。「対話」の窓で「開始」を押し、ボタンが「一時停止」に変わったか見てください。「再開」と出ているときは一時停止中です。</p>
+
+    <h3>やることが追加できない</h3>
+    <p>3件入ると、入力欄と「追加」ボタンが押せなくなります。いらない行の「削除」を押すと、また追加できます。</p>
+
+    <h3>やることやタイマーが消えた</h3>
+    <p>体験版は保存しないので、再読み込みすると最初に戻ります（故障ではありません）。続きから使いたい場合は、内容を保存する製品版をご検討ください。</p>
+
+    <h3>「体験版」の表示を消したい</h3>
+    <p>右上の「体験版 ×」の × を「対話」の窓で押すと隠れます。再読み込みすると、また表示されます。</p>
+  </div>
+
+  <h2>無料体験版と製品版（500円）の違い</h2>
+  <figure>
+    <a href="obs-comparison.png"><img src="obs-comparison.png" width="1200" height="900" loading="lazy" alt="無料体験版と製品版の比較。左の無料体験版は、配信画面に25:00のタイマーと開始・リセット・テーマのボタン、やることの入力欄が一緒に映る。右の製品版は、配信画面にタイマーだけを表示し、操作は配信に映らない別パネルで行う。設定は自動保存で、20テーマから選べる。"></a>
+    <figcaption>どちらも実際の画面です（待機中の25:00）。画像を押すと大きく見られます。</figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr><th scope="col"></th><th scope="col">無料体験版</th><th scope="col" class="pro">製品版（500円）</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">入っているもの</th><td>タイマー・やること3件・時計を1画面に</td><td>作業タイマー・やることリスト・目標ゲージ・時計の4点セット</td></tr>
+      <tr><th scope="row">操作</th><td>「対話」で画面を直接操作。ボタンも配信に映る</td><td>OBSの中に置く操作パネルで操作。パネルは配信に映らない</td></tr>
+      <tr><th scope="row">タイマー</th><td>作業25分・休憩5分</td><td>25分・5分から、長さを自由に変更</td></tr>
+      <tr><th scope="row">見た目</th><td>テーマ2色</td><td>7スタイル・20テーマ</td></tr>
+      <tr><th scope="row">保存</th><td>なし（再読み込みで最初に戻る）</td><td>自動保存（OBSを閉じても残る）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>製品版でできること</h3>
+  <ul>
+    <li><strong>配信にはタイマーだけ</strong>：操作はOBSの中の操作パネルで。配信中に画面をクリックする必要はありません。</li>
+    <li><strong>目標ゲージ</strong>：「＋」でゲージがのび、達成すると「たっせい！」に変わります。</li>
+    <li><strong>20テーマ</strong>：かわいい・シンプル・ゲーミング・和風・レトロゲーム・カフェ・ナチュラル・勉強ノート。色だけでなく文字・形・飾りも変わります。</li>
+    <li><strong>表示のことば</strong>：「しゅうちゅう」「集中」「FOCUS」から選べます。</li>
+    <li><strong>自動保存</strong>：やることや目標は、OBSを閉じても残ります。</li>
+    <li><strong>置き方の見本つき</strong>：配置の見本画像（3パターン）と、おすすめの大きさが入っています。</li>
+  </ul>
+  <p><span class="status sale">BOOTH で販売中</span></p>
+  <p><a class="btn" href="https://temanashi-lab.booth.pm/items/9290729">BOOTHで無料体験版と製品版を見る</a></p>
+  <p class="small">無料体験版と製品版は、同じ商品ページにあります。まず体験版を試してから選べます。</p>
+
+  <h2>動作環境</h2>
+  <ul>
+    <li>無料体験版：Windows版OBS 33.0.3で動作を確認しています。</li>
+    <li>製品版：OBS Studio 30以降（WindowsのOBS 33で動作確認）。はじめて表示するときに、文字の読み込みのためインターネット接続が必要です。</li>
+    <li>Macでは確認していません。</li>
+  </ul>
+
+  <footer>
+    <p><a href="./">てまなしラボのトップへ戻る</a></p>
+    <p>© 2026 てまなしラボ</p>
+  </footer>
+</body>
+</html>
