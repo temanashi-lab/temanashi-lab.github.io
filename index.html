@@ -7,87 +7,379 @@
   <meta name="description" content="てまなしラボは、OBSの配信画面に置ける作業配信タイマーのセット（無料体験版あり）、マイクとマイクアームの相性を重さ・ねじ・机の厚さで比べる無料チェッカー、二重敬語や誤字を指摘するChrome拡張「敬語チェッカー」、ピアノ・書道・英会話などの教室向けホームページ制作を提供しています。">
   <link rel="canonical" href="https://temanashi-lab.github.io/">
   <link rel="icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
   <style>
-    body { font: 16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #202124; max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
-    h1 { font-size: 30px; margin: 0 0 6px; }
-    .lead { color: #5f6368; margin: 0 0 36px; }
-    h2 { font-size: 20px; margin: 40px 0 12px; }
-    .card { border: 1px solid #dadce0; border-radius: 12px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; }
-    .card { margin-bottom: 16px; }
-    .card img { width: 56px; height: 56px; flex: none; }
-    .card img.thumb { width: 160px; height: 160px; border-radius: 8px; }
-    .howto { margin: 4px 0 14px; max-width: 440px; }
-    .howto img { display: block; width: 100%; height: auto; border-radius: 10px; }
-    .howto figcaption { font-size: 13px; color: #5f6368; line-height: 1.6; margin-top: 6px; }
-    @media (max-width: 560px) { .card.big { flex-direction: column; } .card img.thumb { width: 100%; height: auto; } .card { padding: 16px 14px; } .howto { max-width: none; } }
-    .status.sale { background: #fde7e4; color: #c5221f; }
-    .logo { width: 64px; height: 64px; border-radius: 14px; vertical-align: middle; margin-right: 12px; }
-    .card h3 { margin: 0 0 4px; font-size: 18px; }
-    .card p { margin: 0 0 8px; }
-    .status { display: inline-block; font-size: 13px; background: #e8f0fe; color: #0b57d0; border-radius: 10px; padding: 1px 10px; }
-    a { color: #0b57d0; }
-    footer { margin-top: 56px; color: #5f6368; font-size: 14px; }
+    :root {
+      --paper: #fffaf0;
+      --ink: #203748;
+      --coral: #ff7967;
+      --mustard: #ffd36a;
+      --mint: #d6eee4;
+      --round: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Meiryo", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 17px/1.9 var(--round);
+      -webkit-text-size-adjust: 100%;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    a:hover { text-decoration-color: var(--coral); }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 6px; }
+    p { margin: 0 0 1em; text-wrap: pretty; }
+    h1, h2, h3 { margin: 0; font-weight: 900; line-height: 1.35; word-break: auto-phrase; text-wrap: balance; }
+    .nw { white-space: nowrap; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; z-index: 10; }
+    .skip:focus { top: 12px; }
+
+    /* ヘッダー */
+    .site-head { padding: 18px 0 8px; }
+    .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 28px; flex-wrap: wrap; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-size: 26px; font-weight: 900; letter-spacing: .02em; text-decoration: none; }
+    .logo svg { width: 38px; height: 38px; flex: none; }
+    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+    .nav a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none; border-bottom: 2px solid transparent; }
+    .nav a:hover { border-bottom-color: var(--coral); }
+    .nav svg { width: 22px; height: 22px; flex: none; }
+
+    /* 1画面目 */
+    .hero { padding: 20px 0 18px; }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+      grid-template-areas: "title art" "text art" "cta art";
+      grid-template-rows: auto auto 1fr;
+      column-gap: 36px;
+      align-items: start;
+    }
+    .hero h1 { grid-area: title; font-size: clamp(42px, 4.9vw, 60px); line-height: 1.3; letter-spacing: .01em; margin-top: 36px; }
+    .hero h1 .line { display: block; white-space: nowrap; }
+    .underline { position: relative; display: inline-block; }
+    .underline svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .34em; overflow: visible; }
+    .hero-text { grid-area: text; margin-top: 26px; font-size: 18px; max-width: 30em; word-break: auto-phrase; }
+    .hero-cta { grid-area: cta; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 6px; }
+    .hero-art { grid-area: art; margin: 0 -8px 0 0; }
+    .hero-art img { display: block; width: 100%; aspect-ratio: 660 / 470; }
+    .sub-link { font-size: 15px; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; word-break: auto-phrase; text-wrap: pretty; }
+
+    /* ボタン：有料（買う場所へ）は濃紺、無料は紙色の線 */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 56px; padding: 12px 26px;
+      font: 900 18px/1.4 var(--round); text-align: center; text-decoration: none;
+      border-radius: 14px; border: 3px solid var(--ink);
+      word-break: auto-phrase; text-wrap: balance;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-buy { background: var(--ink); color: var(--paper); box-shadow: 6px 6px 0 var(--mustard); }
+    .btn-buy:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--mustard); color: var(--paper); }
+    .btn-free { background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+    .btn-free:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn .tag { font-size: 14px; font-weight: 700; }
+
+    /* 波線の区切り */
+    .wave { display: block; width: 100%; height: 46px; }
+
+    /* 作業配信セット */
+    .obs { background: var(--mint); padding: 18px 0 40px; }
+    .obs-top { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); gap: 56px; align-items: center; }
+    .obs-thumb { display: block; border-radius: 22px; transform: rotate(-1.5deg); }
+    .obs-thumb img { display: block; width: 100%; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 10px 10px 0 var(--coral); background: #fff; }
+    .eyebrow { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+    .obs h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 18px; }
+    .price-line { font-size: 18px; font-weight: 700; margin: 22px 0 18px; }
+    .price-line strong { font-size: 34px; font-weight: 900; margin: 0 4px; }
+    .small { font-size: 14px; line-height: 1.75; }
+    .obs-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .obs-actions .small { margin: 4px 0 0; }
+
+    .obs-diff { display: grid; grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); gap: 56px; margin-top: 76px; align-items: start; }
+    .obs-diff h3 { font-size: 24px; margin: 0 0 14px; }
+    .marker { box-shadow: inset 0 -.42em 0 var(--mustard); padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .paid-list { list-style: none; margin: 0 0 40px; padding: 0; }
+    .paid-list li { position: relative; padding: 0 0 12px 30px; }
+    .paid-list li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); border: 2px solid var(--ink); }
+    .paid-list b { font-weight: 900; }
+    .free-note { background: var(--paper); border: 3px dashed var(--ink); border-radius: 18px; padding: 22px 24px 8px; }
+    .free-note h3 { font-size: 21px; }
+    .env { margin-top: 26px; }
+    .env summary { min-height: 44px; display: list-item; padding-top: 8px; font-weight: 900; cursor: pointer; }
+    .env ul { margin: 4px 0 0; padding-left: 1.2em; }
+    .shot { margin: 0; }
+    .shot a { display: block; border-radius: 16px; }
+    .shot img { display: block; width: 100%; border: 3px solid var(--ink); border-radius: 14px; }
+    figcaption { font-size: 14px; line-height: 1.75; margin-top: 10px; text-wrap: pretty; }
+
+    /* マイク */
+    .mic { padding: 84px 0 40px; }
+    .mic .wrap { display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); gap: 64px; align-items: center; }
+    .mic h2, .keigo h2, .lesson h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 20px; }
+    .trouble { font-size: 19px; font-weight: 700; }
+    .checks { margin: 26px 0 24px; padding: 0; }
+    .checks div { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 2px solid var(--ink); }
+    .checks div:last-child { border-bottom: 2px solid var(--ink); }
+    .checks dt { font-weight: 900; }
+    .checks dd { margin: 0; }
+    .mic-pic { display: block; border-radius: 20px; transform: rotate(2deg); }
+    .mic-pic img { display: block; width: 100%; border: 3px solid var(--ink); border-radius: 18px; box-shadow: -10px 10px 0 var(--mustard); }
+
+    /* 敬語 */
+    .keigo { padding: 72px 0 56px; }
+    .keigo .wrap { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); gap: 64px; align-items: center; }
+    .letter { background: #fff; border: 3px solid var(--ink); border-radius: 6px 22px 6px 22px; padding: 26px 26px 18px; box-shadow: 8px 8px 0 var(--mint); }
+    .letter-label { font-size: 13px; font-weight: 700; margin: 0 0 14px; }
+    .letter p.l { margin: 0; padding: 8px 0; border-bottom: 1.5px solid #c9d3da; font-size: 17px; }
+    .letter mark { background: none; color: inherit; text-decoration: underline wavy var(--coral); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .fix { display: block; font-size: 14px; font-weight: 700; color: #b8412f; margin: 2px 0 0; }
+    .keigo-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .keigo-head img { width: 56px; height: 56px; flex: none; }
+    .keigo-head h2 { margin: 0; }
+    .cannot { border-left: 5px solid var(--coral); padding: 2px 0 2px 16px; font-size: 15px; }
+    .keigo-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 22px; }
+
+    /* 教室のホームページ制作 */
+    .lesson { padding: 48px 0 88px; }
+    .lesson .wrap { display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 60px; align-items: center; }
+    .lesson-rule { display: block; width: 160px; height: 18px; margin: 0 0 22px; }
+    .fee { font-size: 18px; font-weight: 700; margin-top: 22px; }
+    .fee strong { font-size: 30px; font-weight: 900; }
+
+    /* 問い合わせ */
+    .contact { background: var(--ink); color: var(--paper); padding: 70px 0 40px; }
+    .contact h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
+    .mail { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; color: var(--paper); font-size: clamp(19px, 2.6vw, 28px); font-weight: 900; text-decoration: none; border-bottom: 3px solid var(--mustard); overflow-wrap: anywhere; }
+    .mail:hover { color: var(--mustard); }
+    .mail svg { width: 36px; height: 36px; flex: none; }
+    .contact :focus-visible { outline-color: var(--mustard); }
+    .foot { margin-top: 56px; padding-top: 20px; border-top: 1.5px solid rgba(255, 250, 240, .3); font-size: 14px; }
+
+    /* タブレット・スマホ */
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "art" "cta" "text"; grid-template-rows: none; }
+      .hero h1 { font-size: clamp(36px, 10.4vw, 52px); margin-top: 8px; }
+      .hero-art { margin: 14px -4px 4px; max-width: 620px; }
+      .hero-cta { margin-top: 8px; }
+      .hero-text { margin-top: 18px; font-size: 17px; }
+      .obs-top, .obs-diff, .mic .wrap, .keigo .wrap, .lesson .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .obs-thumb { max-width: 420px; }
+      .obs-diff { margin-top: 56px; }
+      .shot { max-width: 480px; }
+      .mic-pic { max-width: 360px; order: -1; }
+      .keigo .letter { order: 2; }
+      .lesson-pic { max-width: 520px; }
+      .mic { padding-top: 64px; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 18px; }
+      .site-head { padding-top: 10px; }
+      .logo { font-size: 23px; }
+      .nav ul { gap: 0 16px; }
+      .nav a { font-size: 14px; }
+      .btn { width: 100%; padding: 12px 16px; font-size: 17px; }
+      .hero-cta { align-items: stretch; }
+      .hero-cta .sub-link { align-self: flex-start; }
+      .obs-actions { align-items: stretch; }
+      .obs-actions .sub-link { align-self: flex-start; }
+      .trouble { font-size: 17px; }
+      .checks div { grid-template-columns: 4.4em minmax(0, 1fr); }
+      .letter { padding: 20px 16px 14px; }
+      .keigo-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .keigo-head img { width: 48px; height: 48px; }
+      .price-line strong { font-size: 30px; }
+      .wave { height: 30px; }
+    }
   </style>
 </head>
 <body>
-  <h1><img class="logo" src="icon.png" alt="">てまなしラボ</h1>
-  <p class="lead">配信や毎日の作業が少しラクになる、小さな道具をつくっています。</p>
+  <a class="skip" href="#main">本文へ移動</a>
 
-  <h2>つくっているもの</h2>
-  <div class="card big">
-    <a href="https://temanashi-lab.booth.pm/items/9290729"><img class="thumb" src="obs-sagyou-set/thumb.png" alt="作業配信セット"></a>
-    <div>
-      <h3>作業配信セット（OBS 用ウィジェット）</h3>
-      <p>作業配信・勉強配信の画面に置ける、ポモドーロタイマー・やることリスト・目標ゲージ・時計のセットです。製品版は、OBS の中の操作パネルから動かせて、7スタイル・20テーマから見た目を選べます。</p>
-      <p><a href="obs-timer.html">OBSに25分の作業タイマーを入れる手順（無料体験版）</a></p>
-      <figure class="howto">
-        <a href="obs-sagyou-set/match.png"><img src="obs-sagyou-set/match.png" width="1080" height="1350" loading="lazy" alt="操作パネルと配信画面の見本。1. 大きいボタンでタイマーが動く・止まる。2. 「✓」を押すと、やることに線が引かれる。3. 「＋」を押すと、目標のゲージがのびる。"></a>
-        <figcaption>製品版の画面です。左の操作パネル（製品版のみ。配信には映りません）で押すと、右の配信画面がすぐ変わります。画像を押すと大きく見られます。</figcaption>
-      </figure>
-      <p><span class="status sale">BOOTH で販売中</span></p>
-      <p>無料体験版は操作ボタンが配信画面に映り、設定は保存されません。製品版（500円）は配信に映らない操作パネル・20テーマ・自動保存付きです。</p>
-      <p><a href="https://temanashi-lab.booth.pm/items/9290729">BOOTHで無料体験版と製品版を見る</a></p>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="てまなしラボ トップ">
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#203748" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15.5 6.5h9"/>
+          <path d="M17 6.8v9.4L8.3 31.1c-1 1.8.2 3.6 2.2 3.6h19c2 0 3.2-1.8 2.2-3.6L23 16.2V6.8"/>
+          <path d="M11.6 26.2c2.6-1.3 4.6 1 7.2-.1 2.4-1 4.4-1.1 7.4.2l3 5.1c.6 1.1-.1 2.1-1.3 2.1H11c-1.2 0-1.9-1-1.3-2.1z" fill="#ffd36a"/>
+          <path d="M31 6.5v4.2M28.9 8.6h4.2" stroke="#ff7967" stroke-width="2.2"/>
+          <circle cx="17.8" cy="29.6" r="1.1" fill="#203748" stroke="none"/>
+          <circle cx="22.6" cy="28.4" r=".8" fill="#203748" stroke="none"/>
+        </svg>
+        <span>てまなしラボ</span>
+      </a>
+      <nav class="nav" aria-label="ページ内の案内">
+        <ul>
+          <li><a href="#obs">作業配信セット</a></li>
+          <li><a href="#mic">マイクとアーム</a></li>
+          <li><a href="#keigo">敬語チェック</a></li>
+          <li><a href="#lesson">ホームページ制作</a></li>
+          <li><a href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#203748" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="2.4" fill="#fffaf0"/><path d="M3.4 6.4l8.6 6.6 8.6-6.6"/></svg>
+            お問い合わせ</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
-  <div class="card big">
-    <a href="https://mic-arm-checker.pages.dev/"><img class="thumb" src="mic-checker/thumb.png" width="480" height="480" alt="マイクアーム相性チェッカー"></a>
-    <div>
-      <h3>マイクアーム相性チェッカー</h3>
-      <p>マイクを選ぶだけで、アームの対応重量・ねじの規格・机の厚さを比べられるページです。マイク10機種とアーム5本に対応しています。「軽すぎてアームが浮く」「ねじが合わない」を防ぐ、買う前の確認に使えます。</p>
-      <p>メーカー公表の数値での比較です。取り付けられることを保証するものではありません。</p>
-      <p><span class="status">無料・登録不要</span></p>
-      <p><a href="https://mic-arm-checker.pages.dev/">チェッカーを使ってみる</a></p>
-    </div>
-  </div>
-  <div class="card">
-    <img src="keigo-checker/icon128.png" alt="">
-    <div>
-      <h3>敬語チェッカー</h3>
-      <p>Gmail などの入力欄で、二重敬語・ら抜き言葉・誤字・表記ゆれをその場で指摘する Chrome 拡張機能です。文章は外部に送信せず、アカウント登録も不要です。</p>
-      <p><span class="status">無料・公開中</span> <a href="https://chromewebstore.google.com/detail/hpakgfffkpeajfboflhddopgibjochld">Chrome ウェブストアで敬語チェッカーを見る</a></p>
-      <p><a href="keigo-checker/privacy.html">プライバシーポリシー</a></p>
-    </div>
-  </div>
+  </header>
 
-  <h2>教室のホームページ制作</h2>
-  <div class="card big">
-    <div>
-      <h3>教室・個人レッスンのホームページ制作</h3>
-      <p>ピアノ・書道・英会話などの教室や、個人レッスンの先生向けに、スマホで見やすい1ページのホームページを作ります。質問票にメモ書きで答えていただくだけで、文章はこちらで作ります。写真がなくても作れます。</p>
-      <figure class="howto">
-        <a href="lesson-samples.png"><img src="lesson-samples.png" width="1220" height="1240" loading="lazy" alt="架空のピアノ教室・書道教室・英会話教室の制作見本3つのスマホ画面。教室ごとに色や並び方を変えています。"></a>
-        <figcaption>架空のピアノ・書道・英会話教室の制作見本です（実在の教室ではありません）。画像を押すと大きく見られます。</figcaption>
-      </figure>
-      <p><span class="status">ココナラで受付中</span></p>
-      <p>基本料金は20,000円です（スマホ対応の1ページ・文章の作成・修正2回を含みます）。</p>
-      <p>制作のご相談・ご注文は、ココナラのサービスページからお願いします。</p>
-      <p><a href="https://coconala.com/services/4565376">ココナラで教室のホームページ制作を見る</a></p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">
+          <span class="line">配信の机に、</span>
+          <span class="line"><span class="underline">小さな助っ人。<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13.5C42 7.6 88 9.8 131 10.4c41 .6 86-4.8 130-3.4 12 .4 24 1.6 36 3.6" fill="none" stroke="#ff7967" stroke-width="5.5" stroke-linecap="round"/><path d="M38 17.2c50-3.2 118-3.6 196-1.8" fill="none" stroke="#ff7967" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg></span></span>
+        </h1>
+        <p class="hero-text">視聴者に見せるのはタイマーだけ。操作ボタンは配信する人の手元に。作業配信セットの製品版なら、OBSの中でそう分けられます。</p>
+        <div class="hero-cta">
+          <a class="btn btn-buy" href="#obs">作業配信セットを見る</a>
+          <a class="sub-link" href="#mic">マイクとアームの相性チェックへ</a>
+        </div>
+        <figure class="hero-art">
+          <img src="studio.svg" width="660" height="470" alt="25:00のタイマー、キーボード奥に立てたヘッドホン、マイクが置かれた配信机の絵">
+        </figure>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 26C70 15 128 33 205 25s132-18 214-9 140 22 228 13 150-24 236-16 136 23 222 15 140-21 214-14 81 11 121 9V46H0z" fill="#d6eee4"/>
+      <path d="M0 26C70 15 128 33 205 25s132-18 214-9 140 22 228 13 150-24 236-16 136 23 222 15 140-21 214-14 81 11 121 9" fill="none" stroke="#203748" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <section id="obs" class="obs" aria-labelledby="obs-title">
+      <div class="wrap obs-top">
+        <a class="obs-thumb" href="https://temanashi-lab.booth.pm/items/9290729"><img src="obs-sagyou-set/thumb.png" width="480" height="480" alt="作業配信セット"></a>
+        <div>
+          <p class="eyebrow">作業配信セット（OBS 用ウィジェット）</p>
+          <h2 id="obs-title">勉強配信の画面に、<br>残り時間とやることを。</h2>
+          <p>作業配信・勉強配信の画面に置ける、ポモドーロタイマー・やることリスト・目標ゲージ・時計のセットです。OBSの「ブラウザ」ソースで読み込むだけで、コードを書く必要はありません。</p>
+          <p class="price-line">製品版<strong>500円</strong><span class="nw">／無料体験版あり</span></p>
+          <div class="obs-actions">
+            <a class="btn btn-buy" href="https://temanashi-lab.booth.pm/items/9290729">BOOTHで無料体験版と製品版を見る</a>
+            <a class="sub-link" href="obs-timer.html">OBSに25分の作業タイマーを入れる手順（無料体験版）</a>
+            <p class="small">無料体験版と製品版は、同じ商品ページにあります。価格は2026年12月時点です。最新の内容はBOOTHの商品ページでご確認ください。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap obs-diff">
+        <div>
+          <h3><span class="marker">製品版（500円）だけでできること</span></h3>
+          <ul class="paid-list">
+            <li><b>配信に映らない操作パネル。</b>OBSの中に置いたパネルで押すと、配信画面のタイマーやリストがすぐ変わります。配信中に画面をクリックする必要はありません。</li>
+            <li><b>目標ゲージ。</b>「＋」を押すとゲージがのびます。</li>
+            <li><b>タイマーの長さを変えられる。</b>25分・5分から、自由に変更できます。</li>
+            <li><b>7スタイル・20テーマ。</b>色だけでなく、文字・形・飾りも変わります。</li>
+            <li><b>自動保存。</b>OBSを閉じても、やることや設定が残ります。</li>
+          </ul>
+
+          <div class="free-note">
+            <h3>無料体験版で試せること</h3>
+            <p>作業25分・休憩5分のタイマー、やることリスト3件まで、時計、テーマ2色。ファイルは1つで、インターネットへの通信はしません。</p>
+            <p><b>体験版の制限：</b>操作ボタンと入力欄も配信画面に映ります。設定は保存されず、再読み込みすると最初に戻ります。</p>
+          </div>
+
+          <details class="env">
+            <summary>動作を確かめた環境</summary>
+            <ul class="small">
+              <li>無料体験版：Windows版OBS 33.0.3</li>
+              <li>製品版：OBS Studio 30以降（WindowsのOBS 33で動作確認）。はじめて表示するときに、文字の読み込みのためインターネット接続が必要です。</li>
+            </ul>
+          </details>
+        </div>
+
+        <figure class="shot">
+          <a href="obs-sagyou-set/match.png"><img src="obs-sagyou-set/match.png" width="1080" height="1350" loading="lazy" alt="操作パネルと配信画面の見本。1. 大きいボタンでタイマーが動く・止まる。2. 「✓」を押すと、やることに線が引かれる。3. 「＋」を押すと、目標のゲージがのびる。"></a>
+          <figcaption>製品版の画面です。左の操作パネル（製品版のみ。配信には映りません）で押すと、右の配信画面がすぐ変わります。画像を押すと大きく見られます。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)">
+      <path d="M0 22C82 30 150 12 236 18s150 22 232 14 128-22 214-15 148 20 230 12 152-21 236-13 128 18 206 12 66-6 86-5V46H0z" fill="#d6eee4"/>
+      <path d="M0 22C82 30 150 12 236 18s150 22 232 14 128-22 214-15 148 20 230 12 152-21 236-13 128 18 206 12 66-6 86-5" fill="none" stroke="#203748" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <section id="mic" class="mic" aria-labelledby="mic-title">
+      <div class="wrap">
+        <div>
+          <h2 id="mic-title">マイクとアーム、<br>買う前に相性を見る。</h2>
+          <p class="trouble">アームには、支えられる重さの範囲があります。マイクが軽すぎるとアームが浮き、ねじの規格が違えば変換ねじが要ります。</p>
+          <p>マイクアーム相性チェッカーは、マイクを選ぶだけで、次の3つを比べられるページです。マイク10機種とアーム5本に対応しています。</p>
+          <dl class="checks">
+            <div><dt>重さ</dt><dd>アームの対応重量に入るか</dd></div>
+            <div><dt>ねじ</dt><dd>マイクとアームのねじの規格</dd></div>
+            <div><dt>机</dt><dd>天板の厚さがクランプに合うか</dd></div>
+          </dl>
+          <p class="small">無料・登録不要です。メーカー公表の数値での比較です。取り付けられることを保証するものではありません。</p>
+          <a class="btn btn-free" href="https://mic-arm-checker.pages.dev/">チェッカーを使ってみる<span class="tag">（無料）</span></a>
+        </div>
+        <a class="mic-pic" href="https://mic-arm-checker.pages.dev/"><img src="mic-checker/thumb.png" width="480" height="480" alt="マイクアーム相性チェッカー"></a>
+      </div>
+    </section>
+
+    <section id="keigo" class="keigo" aria-labelledby="keigo-title">
+      <div class="wrap">
+        <div class="letter">
+          <p class="letter-label">指摘の例（説明のために書いた文です。実際の画面ではありません）</p>
+          <p class="l">佐藤様</p>
+          <p class="l">部長が<mark>おっしゃられた</mark>件について<span class="fix">二重敬語 → おっしゃった</span></p>
+          <p class="l">水曜日は<mark>来れます</mark>でしょうか。<span class="fix">ら抜き言葉 → 来られます</span></p>
+          <p class="l"><mark>始めまして</mark>、てまなしと申します。<span class="fix">誤字 → 初めまして</span></p>
+        </div>
+        <div>
+          <div class="keigo-head">
+            <img src="keigo-checker/icon128.png" width="128" height="128" alt="">
+            <h2 id="keigo-title">送る前に、<br>敬語のずれに気づく。</h2>
+          </div>
+          <p class="trouble">「おっしゃられた」「来れます」。書いた本人ほど、読み返しても気づきにくい言い回しです。</p>
+          <p>敬語チェッカーは、Gmail などの入力欄で、二重敬語・ら抜き言葉・誤字・表記ゆれをその場で指摘する Chrome 拡張機能です。右下に出る件数を押すと、どこが・なぜおかしいかが一覧になり、「直す」で正しい形に置きかわります。</p>
+          <p>文章は外部に送信せず、アカウント登録も不要です。無料で公開しています。</p>
+          <p class="cannot">辞書とルールによるチェックなので、すべての誤りを見つけられるわけではありません。正しい文を指摘することもあります。</p>
+          <div class="keigo-links">
+            <a class="btn btn-free" href="https://chromewebstore.google.com/detail/hpakgfffkpeajfboflhddopgibjochld">Chrome ウェブストアで敬語チェッカーを見る</a>
+            <a class="sub-link" href="keigo-checker/privacy.html">プライバシーポリシー</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lesson" class="lesson" aria-labelledby="lesson-title">
+      <div class="wrap">
+        <figure class="shot lesson-pic">
+          <a href="lesson-samples.png"><img src="lesson-samples.png" width="1220" height="1240" loading="lazy" alt="架空のピアノ教室・書道教室・英会話教室の制作見本3つのスマホ画面。教室ごとに色や並び方を変えています。"></a>
+          <figcaption>架空のピアノ・書道・英会話教室の制作見本です（実在の教室ではありません）。画像を押すと大きく見られます。</figcaption>
+        </figure>
+        <div>
+          <svg class="lesson-rule" viewBox="0 0 160 18" aria-hidden="true"><path d="M3 10c18-6 30 6 48 0s30-6 48 0 30 6 58-2" fill="none" stroke="#ff7967" stroke-width="4" stroke-linecap="round"/></svg>
+          <h2 id="lesson-title">教室のホームページを、<br>メモ書きの答えから。</h2>
+          <p>ピアノ・書道・英会話などの教室や、個人レッスンの先生向けに、スマホで見やすい1ページのホームページを作ります。</p>
+          <p>質問票にメモ書きで答えていただくだけで、文章はこちらで作ります。写真がなくても作れます。</p>
+          <p class="fee">基本料金は<strong class="nw">20,000円</strong>です</p>
+          <p>スマホ対応の1ページ・文章の作成・修正2回を含みます。ココナラで受付中です。制作のご相談・ご注文は、ココナラのサービスページからお願いします。</p>
+          <a class="btn btn-buy" href="https://coconala.com/services/4565376">ココナラで教室のホームページ制作を見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">お問い合わせ</h2>
+      <p>製品の使い方や、うまく動かないときのご連絡は、こちらのメールへどうぞ。</p>
+      <a class="mail" href="mailto:temanashi.tools@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ffd36a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="2.4"/><path d="M3.4 6.4l8.6 6.6 8.6-6.6"/></svg>
+        temanashi.tools@gmail.com
+      </a>
+      <p class="foot">© 2026 てまなしラボ</p>
     </div>
-  </div>
-
-  <h2>お問い合わせ</h2>
-  <p>temanashi.tools@gmail.com</p>
-
-  <footer>© 2026 てまなしラボ</footer>
+  </footer>
 </body>
 </html>

@@ -73,12 +73,61 @@
       th, td { padding: 6px; }
       tbody th { width: 4.8em; }
     }
+
+    /* てまなしラボの見た目にそろえる（2026-12-21 追加。上の指定を上書き） */
+    body { background: #fffaf0; color: #203748; font-family: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; line-break: strict; }
+    h1, h2, h3, h4 { font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "HG丸ｺﾞｼｯｸM-PRO", "BIZ UDPGothic", "Yu Gothic UI", sans-serif; color: #203748; letter-spacing: .02em; text-wrap: balance; }
+    p, li, figcaption { text-wrap: pretty; }
+    ::selection { background: #ffd36a; color: #203748; }
+    h1::after { content: ""; display: block; width: 64px; height: 6px; border-radius: 3px; margin-top: 12px; background: linear-gradient(90deg, #ff7967 0 55%, #ffd36a 55%); }
+    h2 { border-top: 2px dashed rgba(32, 55, 72, .18); }
+    .lead, .small, figcaption, footer { color: #4a5d6b; }
+    a { color: #203748; text-decoration-color: #ff7967; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    a:hover { background: #d6eee4; }
+    a:focus-visible { outline: 3px solid #203748; outline-offset: 2px; border-radius: 4px; background: #ffd36a; }
+    .back { color: #203748; background: #fff; border: 1.5px solid rgba(32, 55, 72, .2); border-radius: 999px; padding: 4px 16px 4px 4px; }
+    .back:hover { background: #d6eee4; }
+    .back:focus-visible { outline: 3px solid #203748; outline-offset: 3px; border-radius: 999px; background: #ffd36a; }
+    figure a { display: block; border-radius: 14px; }
+    figure a:hover { background: none; }
+    .box { background: #fff; border: 1.5px solid rgba(32, 55, 72, .2); border-radius: 18px; }
+    .box.get { background: #d6eee4; border-color: rgba(32, 55, 72, .25); }
+    .btn { background: #203748; color: #fffaf0; box-shadow: 4px 4px 0 #ffd36a; letter-spacing: .03em; transition: transform .12s, box-shadow .12s; }
+    .btn:hover { background: #203748; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #ffd36a; }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #ffd36a; }
+    .btn:focus-visible { outline: 3px solid #203748; outline-offset: 5px; border-radius: 999px; background: #203748; }
+    .status { background: #d6eee4; color: #203748; }
+    .status.sale { background: #ffe1dc; color: #203748; border: 1px solid #ff7967; }
+    ol.steps > li::before { background: #203748; color: #ffd36a; box-shadow: 2px 2px 0 #ff7967; }
+    .ok { background: #d6eee4; }
+    .ok b { color: #1d5640; }
+    kbd, .ui { background: #fff; border-color: rgba(32, 55, 72, .25); color: #203748; }
+    .note { background: #fff3d1; border-left-color: #ff7967; }
+    figure img { border-color: rgba(32, 55, 72, .2); border-radius: 14px; }
+    table { background: #fff; }
+    th, td { border-color: #ddd3c0; }
+    thead th { background: #d6eee4; }
+    thead th.pro { background: #ffe1dc; color: #203748; }
+    tbody th { background: #fff6e2; }
+    tbody td:last-child { background: #fff8f6; }
+    footer { border-top: 2px dashed rgba(32, 55, 72, .18); padding-top: 20px; }
+    .h1-part { display: inline-block; }
+    @media (max-width: 560px) {
+      h1 { font-size: clamp(20px, 6.6vw, 23px); }
+      .back { margin-bottom: 20px; }
+      table { font-size: 14px; }
+      th, td { padding: 8px 6px; line-height: 1.55; }
+      tbody th { width: 4.6em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <a class="back" href="./"><img src="icon.png" alt=""><span>← てまなしラボのトップへ戻る</span></a>
+  <a class="back" href="index.html"><img src="icon.png" alt=""><span>← てまなしラボのトップへ戻る</span></a>
 
-  <h1>OBSに25分の作業タイマーを入れる方法</h1>
+  <h1><span class="h1-part">OBSに25分の</span><span class="h1-part">作業タイマーを入れる方法</span></h1>
   <p class="lead">作業配信・勉強配信の画面に「25分作業 → 5分休憩」のタイマーを出す手順です。無料体験版のファイルを、OBSの「ブラウザ」ソースで読み込むだけ。コードを書く必要はありません。</p>
 
   <div class="box get">
@@ -238,7 +287,7 @@
   </ul>
 
   <footer>
-    <p><a href="./">てまなしラボのトップへ戻る</a></p>
+    <p><a href="index.html">てまなしラボのトップへ戻る</a></p>
     <p>© 2026 てまなしラボ</p>
   </footer>
 </body>
