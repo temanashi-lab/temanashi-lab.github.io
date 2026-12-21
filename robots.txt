@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://temanashi-lab.github.io/sitemap.xml
